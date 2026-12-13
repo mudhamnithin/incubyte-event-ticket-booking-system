@@ -1,0 +1,4 @@
+-- Reference schema. SQLAlchemy creates tables automatically on startup.
+CREATE TABLE users (id INTEGER PRIMARY KEY, name VARCHAR(100) NOT NULL, email VARCHAR(255) UNIQUE NOT NULL, password_hash VARCHAR(255) NOT NULL, role VARCHAR(20) NOT NULL DEFAULT 'user');
+CREATE TABLE events (id INTEGER PRIMARY KEY, event_code VARCHAR(40) UNIQUE NOT NULL, name VARCHAR(160) NOT NULL, venue VARCHAR(160) NOT NULL, category VARCHAR(80) NOT NULL, starts_at DATETIME NOT NULL, ticket_price FLOAT NOT NULL, seats_available INTEGER NOT NULL CHECK(seats_available >= 0));
+CREATE TABLE bookings (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), event_id INTEGER NOT NULL REFERENCES events(id), ticket_count INTEGER NOT NULL CHECK(ticket_count >= 1), total_price FLOAT NOT NULL, booked_at DATETIME NOT NULL, status VARCHAR(20) NOT NULL DEFAULT 'confirmed');
